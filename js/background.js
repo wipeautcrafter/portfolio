@@ -90,5 +90,5 @@ export function createBackground({
       renderer.domElement.classList.add("is-loaded");
     });
 
-  return { ready, setScroll };
+  return { canvas: renderer.domElement, ready, setScroll };
 }

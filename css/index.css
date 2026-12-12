@@ -82,7 +82,19 @@ a:hover {
 }
 
 /* background */
+@property --clear-open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .background {
+  --clear-x: 50%;
+  --clear-y: 50vh;
+  --clear-rx: min(40rem, 70vw);
+  --clear-ry: 45vh;
+  --clear-ghost: 0.12;
+
   position: fixed;
   top: 0;
   left: 0;
@@ -91,7 +103,27 @@ a:hover {
   height: 100%;
   opacity: 0;
   filter: blur(4px);
-  transition: opacity var(--duration) var(--ease);
+  mask-image: radial-gradient(
+    ellipse max(1px, var(--clear-rx) * var(--clear-open))
+      max(1px, var(--clear-ry) * var(--clear-open)) at var(--clear-x)
+      var(--clear-y),
+    rgb(0 0 0 / var(--clear-ghost)) 55%,
+    rgb(0 0 0 / 0.6) 80%,
+    #000 100%
+  );
+  transition:
+    opacity var(--duration) var(--ease),
+    --clear-open calc(var(--duration) * 1.6) var(--ease);
+}
+
+.is-ready .background {
+  --clear-open: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background {
+    --clear-open: 1;
+  }
 }
 
 .background.is-loaded {
@@ -128,7 +160,7 @@ a:hover {
   height: 10rem;
   padding: 5px;
   border-radius: 50%;
-  background: linear-gradient(to top, var(--color-accent), transparent 80%);
+  background: linear-gradient(to top, var(--color-accent), transparent);
 }
 
 h1 {

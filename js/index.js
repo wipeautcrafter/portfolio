@@ -24,9 +24,42 @@ function revealOnScroll(elements) {
   root.classList.add("has-reveal");
 }
 
+// Keeps the clearing wrapped around the intro content.
+function trackClearing(canvas, content) {
+  const REACH = 1.6;
+  let frame = 0;
+
+  const update = () => {
+    frame = 0;
+    let top = Infinity;
+    let bottom = -Infinity;
+    let left = Infinity;
+    let right = -Infinity;
+    for (const element of content) {
+      const rect = element.getBoundingClientRect();
+      top = Math.min(top, rect.top);
+      bottom = Math.max(bottom, rect.bottom);
+      left = Math.min(left, rect.left);
+      right = Math.max(right, rect.right);
+    }
+
+    const { style } = canvas;
+    style.setProperty("--clear-x", `${(left + right) / 2}px`);
+    style.setProperty("--clear-y", `${(top + bottom) / 2}px`);
+    style.setProperty("--clear-rx", `${((right - left) / 2) * REACH}px`);
+    style.setProperty("--clear-ry", `${((bottom - top) / 2) * REACH}px`);
+  };
+
+  const schedule = () => (frame ||= requestAnimationFrame(update));
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  update();
+}
+
 let background;
 try {
   background = createBackground({ intro: !reducedMotion });
+  trackClearing(background.canvas, document.querySelectorAll(".intro > *"));
 } catch (error) {
   console.warn("Background unavailable:", error);
 }
