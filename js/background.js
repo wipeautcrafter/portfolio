@@ -1,105 +1,94 @@
-import { GLTFLoader } from './GLTFLoader.min.js';
+import { GLTFLoader } from "./vendor/GLTFLoader.min.js";
 import {
-    Scene,
-    PerspectiveCamera,
-    WebGLRenderer,
-    Mesh,
-    AmbientLight,
-    Vector3,
-    DirectionalLight,
-    MathUtils,
-} from "./Three.min.js";
+  AmbientLight,
+  DirectionalLight,
+  MathUtils,
+  PerspectiveCamera,
+  Scene,
+  WebGLRenderer,
+} from "./vendor/Three.min.js";
 
-const getScrollPosition = () => {
-    return document.body.scrollTop / (document.body.scrollHeight - document.body.clientHeight);
-};
+const MODEL_URL = new URL("../src/dna.gltf", import.meta.url);
 
-const createScene = async (deltaT) => {
+const IDLE_SPIN = 0.45;
+const MAX_SPIN_BOOST = 3;
+const VELOCITY_TO_SPIN = 0.04;
+const BOOST_DECAY = 3;
+const EASE = 4;
 
-    // setup scene
-    const scene = new Scene();
-    const camera = new PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new WebGLRenderer({
-        alpha: true
-    });
+// Frame-rate independent exponential smoothing.
+const damp = (current, target, dt) => MathUtils.damp(current, target, EASE, dt);
 
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    document.body.appendChild(renderer.domElement);
+// Create the 3D DNA background.
+export function createBackground({
+  parent = document.body,
+  intro = true,
+} = {}) {
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 100);
+  const renderer = new WebGLRenderer({ alpha: true, antialias: true });
 
-    document.body.onresize = () => {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-        renderer.setSize(width, height, false);
-    };
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.domElement.classList.add("background");
+  renderer.domElement.setAttribute("aria-hidden", "true");
+  parent.append(renderer.domElement);
 
-    // setup lighting
-    const ambientLight = new AmbientLight(0xffffff, 0.5);
-    scene.add(ambientLight);
+  scene.add(new AmbientLight(0xffffff, 1.2));
+  const sun = new DirectionalLight(0xffffff, 1.5);
+  sun.position.set(1, 1, 1);
+  scene.add(sun);
 
-    const directionalLight = new DirectionalLight(0xffffff, 1.5);
-    directionalLight.position.set(1, 1, 1);
-    scene.add(directionalLight);
+  const resize = () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  };
+  addEventListener("resize", resize);
+  resize();
 
-    // setup model
-    const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync("../src/dna.gltf");
+  const target = { distance: 3.5, roll: 0.2 * Math.PI, twist: 0 };
 
-    /** @type {Mesh} */
-    const mesh = gltf.scene.children[0];
+  // Intro pose: far away and rolled; the loop eases it towards the targets.
+  camera.position.z = intro ? 8 : target.distance;
+  camera.rotation.z = intro ? -0.25 * Math.PI : target.roll;
+  let spin = 0;
+  let twist = 0;
+  let boost = 0;
 
-    scene.add(mesh);
-    mesh.position.set(0, 0, 0);
-    mesh.rotation.set(0, 0, 0);
-    mesh.scale.set(1, 1, 1);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
+  function setScroll({ progress = 0, velocity = 0 }) {
+    target.distance = 3.5 + progress * 2.5;
+    target.roll = (0.2 + progress * 0.25) * Math.PI;
+    target.twist = progress * Math.PI;
+    boost = Math.max(
+      boost,
+      Math.min(Math.abs(velocity) * VELOCITY_TO_SPIN, MAX_SPIN_BOOST),
+    );
+  }
 
-    // smooth camera movement
-    camera.position.z = 8;
-    camera.rotation.z = -0.25 * Math.PI;
-    let cameraDistance, cameraRotation;
+  const ready = new GLTFLoader()
+    .loadAsync(MODEL_URL.href)
+    .then(({ scene: model }) => {
+      const mesh = model.children[0];
+      scene.add(mesh);
 
-    // scroll event listener
-    const onScroll = () => {
-        const position = getScrollPosition();
-        cameraDistance = 3.5 + position * 2.5;
-        cameraRotation = (0.2 + position * 0.25) * Math.PI;
-    };
+      let last = performance.now();
+      renderer.setAnimationLoop((now) => {
+        const dt = Math.min((now - last) / 1000, 0.1);
+        last = now;
 
-    document.body.addEventListener("scroll", onScroll);
-    onScroll();
+        boost *= Math.exp(-BOOST_DECAY * dt);
+        spin += (IDLE_SPIN + boost) * dt;
+        twist = damp(twist, target.twist, dt);
+        mesh.rotation.y = spin + twist;
 
-    // remove loader
-    const overlay = document.querySelector(".loader");
-    overlay.classList.add("hidden");
-    setTimeout(() => overlay.remove(), 500);
-
-    // render method
-    function render() {
-        // camera smooth intro
-        camera.position.z = MathUtils.lerp(camera.position.z, cameraDistance, 0.075);
-        camera.rotation.z = MathUtils.lerp(camera.rotation.z, cameraRotation, Math.PI / 150);
-
-        mesh.rotateOnAxis(new Vector3(0, 1, 0), 0.0075);
+        camera.position.z = damp(camera.position.z, target.distance, dt);
+        camera.rotation.z = damp(camera.rotation.z, target.roll, dt);
 
         renderer.render(scene, camera);
-    }
+      });
 
-    // reliably update at 60 FPS
-    let lastUpdate = 0;
-    function animationFrame() {
-        requestAnimationFrame(animationFrame);
+      renderer.domElement.classList.add("is-loaded");
+    });
 
-        if (Date.now() - lastUpdate > deltaT) {
-            render();
-            lastUpdate = Date.now();
-        }
-    }
-
-    animationFrame();
-};
-
-export default createScene;
-// window.addEventListener("DOMContentLoaded", createScene);
+  return { ready, setScroll };
+}

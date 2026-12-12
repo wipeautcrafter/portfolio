@@ -1,259 +1,417 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <!-- Meta -->
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta name="description" content="Ik ben een freelance full-stack developer uit Amersfoort.">
-    <meta name="keywords" content="developer, full-stack, html, js, css, evostack">
-    <meta name="author" content="Wiebe Beeftink">
+    <script>
+      // Hide intro content until JS starts the animation.
+      document.documentElement.classList.add("js");
+      setTimeout(
+        () => document.documentElement.classList.add("is-ready"),
+        2000,
+      );
+    </script>
 
-    <meta property="og:title" content="Hoi, ik ben Wiebe!">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://evostack.nl">
-    <meta property="og:image" content="https://evostack.nl/src/dna.png">
-    <meta property="og:description" content="Ik ben een freelance full-stack developer uit Amersfoort.">
-    <meta name="theme-color" content="#258ee5">
-    <meta name="twitter:card" content="summary_large_image">
+    <title>
+      Wiebe Beeftink - Freelance full-stack developer in Amersfoort | EvoStack
+    </title>
+    <meta
+      name="description"
+      content="Wiebe Beeftink (EvoStack) is freelance full-stack developer uit Amersfoort. Front-end met Vue, SvelteKit en TypeScript; back-end met Rust, Node.js en Python."
+    />
+    <meta name="author" content="Wiebe Beeftink" />
+    <link rel="canonical" href="https://evostack.nl/" />
+    <meta name="theme-color" content="#f5f6f8" />
 
-    <!-- favicon -->
-    <link rel="icon" type="image/svg+xml" href="/src/dna.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/src/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/src/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/src/favicon-16x16.png">
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="EvoStack" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:url" content="https://evostack.nl/" />
+    <meta
+      property="og:title"
+      content="Wiebe Beeftink - Freelance full-stack developer"
+    />
+    <meta
+      property="og:description"
+      content="Freelance full-stack developer uit Amersfoort. Front-end, back-end en DevOps."
+    />
+    <meta property="og:image" content="https://evostack.nl/src/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EvoStack logo" />
+    <meta property="profile:first_name" content="Wiebe" />
+    <meta property="profile:last_name" content="Beeftink" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <title>EvoStack</title>
+    <link rel="icon" href="/src/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/src/evostack-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/src/apple-touch-icon.png" />
 
-    <!-- Modules -->
+    <link
+      rel="preload"
+      href="fonts/public-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/index.css" />
     <script type="module" src="js/index.js"></script>
-    <link rel="stylesheet" href="css/index.css">
 
-    <!-- External -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/bootstrap-icons.min.css" rel="stylesheet">
-</head>
-<body class="scroll-snap">
-    <div class="loader">
-        <div class="spinner-border text-light" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://evostack.nl/#wiebe",
+            "name": "Wiebe Beeftink",
+            "givenName": "Wiebe",
+            "familyName": "Beeftink",
+            "jobTitle": "Freelance full-stack developer",
+            "url": "https://evostack.nl/",
+            "image": "https://evostack.nl/src/avatar.webp",
+            "email": "mailto:info@evostack.nl",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Amersfoort",
+              "addressRegion": "Utrecht",
+              "addressCountry": "NL"
+            },
+            "worksFor": { "@id": "https://evostack.nl/#evostack" },
+            "memberOf": {
+              "@type": "Organization",
+              "name": "De Jonge Onderzoekers Amersfoort",
+              "url": "https://www.djoamersfoort.nl/"
+            },
+            "knowsAbout": [
+              "Full-stack development",
+              "Front-end development",
+              "DevOps",
+              "Vue",
+              "SvelteKit",
+              "TypeScript",
+              "Tailwind CSS",
+              "React",
+              "Rust",
+              "Node.js",
+              "Express",
+              "Python",
+              "FastAPI",
+              "PHP",
+              "Laravel",
+              "Docker",
+              "Kubernetes",
+              "CI/CD",
+              "Linux",
+              "WebAssembly"
+            ],
+            "sameAs": [
+              "https://nl.linkedin.com/in/wiebe-beeftink-077460155",
+              "https://github.com/wipeautcrafter"
+            ]
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://evostack.nl/#evostack",
+            "name": "EvoStack",
+            "url": "https://evostack.nl/",
+            "logo": "https://evostack.nl/src/evostack.svg",
+            "image": "https://evostack.nl/src/og-image.jpg",
+            "email": "info@evostack.nl",
+            "foundingDate": "2021",
+            "founder": { "@id": "https://evostack.nl/#wiebe" },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "KvK",
+              "value": "81002505"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Amersfoort",
+              "addressRegion": "Utrecht",
+              "addressCountry": "NL"
+            },
+            "areaServed": "NL"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="rise" style="--i: 0" href="/">
+        <img
+          class="logo"
+          src="src/evostack.svg"
+          alt="EvoStack"
+          width="196"
+          height="105"
+        />
+      </a>
+    </header>
 
-    <div class="section" id="intro">
-        <img class="logo f" src="src/dna.svg" alt="EvoStack">
-        <div class="content container text-center centered">
-            <div class="avatar f">
-                <img src="src/avatar.webp" alt="Avatar">
-            </div>
-            <h1 class="f">Hoi, ik ben Wiebe!</h1>
-            <p class="lead f">Ik ben een freelance full-stack developer uit Amersfoort.</p>
-        </div>
+    <main>
+      <section class="intro" aria-labelledby="name">
+        <img
+          class="avatar rise"
+          style="--i: 1"
+          src="src/avatar.webp"
+          alt="Wiebe Beeftink"
+          width="430"
+          height="430"
+          fetchpriority="high"
+        />
 
-        <i class="bi-arrow-down-circle-fill skip-btn f"></i>
-    </div>
-    <div class="section skip-to" id="about">
-        <div class="content centered text-center container-sm">
-            <i class="bi-person-lines-fill icon-header f"></i>
-            <h1 class="f">Over Mij</h1>
-            <div class="lead f">
-                Ik ben iets meer dan een jaar geleden begonnen met mijn eigen bedrijf, EvoStack.<br>
-                Dit bedrijf ben ik begonnen omdat ik van mijn hobby, programmeren, mijn werk wilde maken.<br>
-                Het voordeel aan het hebben van deze hobby is dat ik met veel passie aan opdrachten werk.<br>
-                Ik heb door jong te beginnen veel ervaring met het maken van websites en applicaties.<br>
-                Deze kennis deel ik met mijn klanten, en hieruit vloeien bruisende projecten voort.
+        <h1 id="name" class="rise" style="--i: 2">Wiebe Beeftink</h1>
+        <p class="subtitle rise" style="--i: 3">
+          <strong>Freelance full-stack developer</strong>
+          <span class="location">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <g
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              >
+                <path
+                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                />
+                <circle cx="12" cy="10" r="3" />
+              </g>
+            </svg>
+            Amersfoort
+          </span>
+        </p>
+
+        <p class="bio rise" style="--i: 4">
+          Ik ben Wiebe, freelance full-stack developer uit Amersfoort en
+          eigenaar van EvoStack. Sinds 2021 versterk ik bedrijven met het bouwen
+          van snelle, gebruiksvriendelijke webapplicaties: van front-end tot
+          back-end en deployment. Mijn focus ligt op de front-end met Vue,
+          SvelteKit, TypeScript en Tailwind, maar ook met Node.js, Python,
+          Docker en Kubernetes voel ik me thuis. Ik blijf graag leren en duik
+          met plezier in nieuwe talen, frameworks en technologieën. Daarnaast
+          ben ik secretaris en begeleider bij De Jonge Onderzoekers Amersfoort,
+          een techniekclub voor jongeren. Kortom: ik steek graag de handen uit
+          de mouwen.
+        </p>
+
+        <nav class="contact rise" style="--i: 5" aria-label="Contact">
+          <a href="mailto:info@evostack.nl">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <g
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              >
+                <path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+              </g>
+            </svg>
+            info@evostack.nl
+          </a>
+          <a
+            href="https://nl.linkedin.com/in/wiebe-beeftink-077460155"
+            rel="me noopener"
+            target="_blank"
+          >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <g
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2a2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6M2 9h4v12H2z"
+                />
+                <circle cx="4" cy="4" r="2" />
+              </g>
+            </svg>
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/wipeautcrafter"
+            rel="me noopener"
+            target="_blank"
+          >
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <g
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              >
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5c.08-1.25-.27-2.48-1-3.5c.28-1.15.28-2.35 0-3.5c0 0-1 0-3 1.5c-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5c-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"
+                />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </g>
+            </svg>
+            GitHub
+          </a>
+        </nav>
+      </section>
+
+      <section class="card reveal" aria-labelledby="expertise">
+        <h2 id="expertise" class="rise" style="--i: 1">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="m18 16l4-4l-4-4M6 8l-4 4l4 4m8.5-12l-5 16"
+            />
+          </svg>
+          Expertise
+        </h2>
+        <dl class="stack rise" style="--i: 2">
+          <dt>Front-end</dt>
+          <dd>
+            Vue, SvelteKit, TypeScript, Tailwind, Vitest, Drizzle, HTML/CSS
+          </dd>
+          <dt>Back-end</dt>
+          <dd>Rust, Python (FastAPI), Node.js (Express) en PHP (Laravel)</dd>
+          <dt>DevOps</dt>
+          <dd>Docker (Compose), Kubernetes, CI/CD en Linux</dd>
+        </dl>
+      </section>
+
+      <section class="card reveal" aria-labelledby="clients">
+        <h2 id="clients" class="rise" style="--i: 1">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            >
+              <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              <rect width="20" height="14" x="2" y="6" rx="2" />
+            </g>
+          </svg>
+          Opdrachtgevers
+        </h2>
+        <ul class="organisations">
+          <li class="rise" style="--i: 2">
+            <img
+              src="src/logos/zygomatic.webp"
+              alt=""
+              width="96"
+              height="96"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <h3>Zygomatic <span class="status">doorlopend</span></h3>
+              <p>
+                Tool- en gamesites, waaronder een snelle WebAssembly-engine voor
+                wordclouds.com, verslavende spellen zoals klaverjas, mahjong,
+                flipperkast, bubble shooter en tetris, een
+                raster-naar-SVG-converter en een snelle, lichtgewicht font- en
+                colorpicker.
+              </p>
             </div>
-        </div>
-    </div>
-    <div class="section" id="skills">
-        <div class="content centered text-center container-sm">
-            <i class="bi-gear-fill icon-header f"></i>
-            <h1 class="f">Mijn Skills</h1>
-            <div class="lead f">
-                Ik ken mijn weg op veel gebieden binnen het vak.<br>
-                Zie hieronder welke skills ik beheers (en mijn voortgang):
+          </li>
+          <li class="rise" style="--i: 3">
+            <img
+              src="src/logos/sensorium.webp"
+              alt=""
+              width="96"
+              height="96"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <h3>Sensorium <span class="status">doorlopend</span></h3>
+              <p>
+                Front- en back-end applicaties die nauw samenwerken in een
+                ecosysteem voor gezondheidsdata, voor persoonlijke en
+                groepsgerichte gezondheidsanalyses waarmee gebruikers risico's
+                en trends ontdekken.
+              </p>
             </div>
-            <div class="container pt-4">
-                <div class="row g-2">
-                    <div class="col-md-4 f">
-                        <div class="p-3">
-                            <h5><i class="bi-filetype-html"></i> Web Development</h5>
-                            <p>HTML, CSS, JS en PHP</p>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 95%">95 / 100</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 f">
-                        <div class="p-3">
-                            <h5><i class="bi-filetype-js"></i> JavaScript</h5>
-                            <p>NodeJS, TypeScript en React</p>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 90%">90 / 100</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 f">
-                        <div class="p-3">
-                            <h5><i class="bi-filetype-py"></i> Python</h5>
-                            <p>vanilla en Django</p>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 90%">90 / 100</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 f">
-                        <div class="p-3">
-                            <h5><i class="bi-filetype-cs"></i> C#, C++ en C</h5>
-                            <p>vanilla, .NET en WPF</p>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 85%">85 / 100</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 f">
-                        <div class="p-3">
-                            <h5><i class="bi-terminal"></i> Linux</h5>
-                            <p>Bash en Terminal</p>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 85%">85 / 100</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 f">
-                        <div class="p-3">
-                            <h5><i class="bi-controller"></i> Game Design</h5>
-                            <p>Unity, Blender, C#</p>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 80%">80 / 100</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 f">
-                        <div class="p-3">
-                            <h5><i class="bi-arrow-repeat"></i> CI/CD</h5>
-                            <p>Github, Docker en Docker Hub</p>
-                            <div class="progress">
-                                <div class="progress-bar" style="width: 60%">60 / 100</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          </li>
+          <li class="rise" style="--i: 4">
+            <img
+              src="src/logos/vanberkum.webp"
+              alt=""
+              width="96"
+              height="96"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <h3>Van Berkum <span class="status">afgerond</span></h3>
+              <p>
+                Een plannings- en beheerplatform voor huiswerkbegeleiding,
+                gebruikt door duizenden docenten, begeleiders en leerlingen.
+              </p>
             </div>
-       </div>
-    </div>
-    <div class="section" id="projects">
-        <div class="content centered text-center container-sm">
-            <i class="bi-archive-fill icon-header f"></i>
-            <h1 class="f">Projecten</h1>
-            <div class="lead f">
-                Hieronder een overzicht van mijn projecten:
+          </li>
+        </ul>
+      </section>
+
+      <section class="card reveal" aria-labelledby="volunteering">
+        <h2 id="volunteering" class="rise" style="--i: 1">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            >
+              <path
+                d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"
+              />
+              <circle cx="9" cy="7" r="4" />
+            </g>
+          </svg>
+          Vrijwilligerswerk
+        </h2>
+        <ul class="organisations">
+          <li class="rise" style="--i: 2">
+            <img
+              src="src/logos/djoamersfoort.webp"
+              alt=""
+              width="96"
+              height="96"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <h3>
+                De Jonge Onderzoekers Amersfoort
+                <span class="status">doorlopend</span>
+              </h3>
+              <p>
+                Secretaris in het bestuur en begeleider. Ik help jongeren hun
+                talenten te ontdekken met leuke projecten, organiseer
+                activiteiten, verzorg de communicatie met leden, ouders en
+                vrijwilligers, en bouw mee aan interne systemen zoals aanmelden
+                met betalingen en aanwezigheidsregistratie.
+              </p>
             </div>
-            <div class="container pt-4">
-                <div class="row g-2">
-                    <div class="col-md-4 f">
-                        <div class="p-3 border">
-                            <h5><a href="https://github.com/wipeautcrafter/portfolio" target="_blank" class="link-light">Portfolio Website</a></h5>
-                            <p>Het ontwikkelen van de interactieve website die je op dit moment leest.</p>
-                            <div class="mt-3">
-                                <span class="badge rounded-pill text-bg-light">HTML</span>
-                                <span class="badge rounded-pill text-bg-light">JS</span>
-                                <span class="badge rounded-pill text-bg-light">CSS</span>
-                                <span class="badge rounded-pill text-bg-light">Three.js</span>
-                                <span class="badge rounded-pill text-bg-light">Bootstrap</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 f">
-                        <div class="p-3 border">
-                            <h5><a href="https://woordwolk.nl" target="_blank" class="link-light">WoordWolk.nl</a></h5>
-                            <p>Het ontwikkelen van een woordwolk-algoritme library in vanilla javascript.</p>
-                            <div class="mt-3">
-                                <span class="badge rounded-pill text-bg-light">HTML</span>
-                                <span class="badge rounded-pill text-bg-light">JS</span>
-                                <span class="badge rounded-pill text-bg-light">Canvas</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 f">
-                        <div class="p-3 border">
-                            <h5><a href="#" class="link-light">Collage</a></h5>
-                            <p>Het ontwikkelen van een javascript library die foto's in een nette collage kan plaatsen.</p>
-                            <div class="mt-3">
-                                <span class="badge rounded-pill text-bg-light">HTML</span>
-                                <span class="badge rounded-pill text-bg-light">JS</span>
-                                <span class="badge rounded-pill text-bg-light">Canvas</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 f">
-                        <div class="p-3 border">
-                            <h5><a href="https://www.neongames.com/game/Match+3D" target="_blank" class="link-light">Match 3D</a></h5>
-                            <p>Het ontwerpen van een memory-achtig spel met een physics simulatie.</p>
-                            <div class="mt-3">
-                                <span class="badge rounded-pill text-bg-light">HTML</span>
-                                <span class="badge rounded-pill text-bg-light">JS</span>
-                                <span class="badge rounded-pill text-bg-light">CSS</span>
-                                <span class="badge rounded-pill text-bg-light">Three.js</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 f">
-                        <div class="p-3 border">
-                            <h5><a href="https://github.com/djoamersfoort/aanmelden" target="_blank" class="link-light">Aanmelden</a></h5>
-                            <p>Het ontwikkelen van een presence-systeem voor leden van De Jonge Onderzoekers Amersfoort.</p>
-                            <div class="mt-3">
-                                <span class="badge rounded-pill text-bg-light">HTML</span>
-                                <span class="badge rounded-pill text-bg-light">JS</span>
-                                <span class="badge rounded-pill text-bg-light">CSS</span>
-                                <span class="badge rounded-pill text-bg-light">Python</span>
-                                <span class="badge rounded-pill text-bg-light">Django</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 f">
-                        <div class="p-3 border">
-                            <h5><a href="https://github.com/djoamersfoort/lichtkrant" target="_blank" class="link-light">Lichtkrant</a></h5>
-                            <p>Een oud Chinees Hub75 paneel hergebruikt als tekstcarousel.</p>
-                            <div class="mt-3">
-                                <span class="badge rounded-pill text-bg-light">Raspberry PI</span>
-                                <span class="badge rounded-pill text-bg-light">Python</span>
-                                <span class="badge rounded-pill text-bg-light">PILLOW</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="section" id="contact">
-        <div class="content centered text-center container-sm">
-            <i class="bi-megaphone-fill icon-header f"></i>
-            <h1 class="f">Contact</h1>
-            <div class="container">
-                <div class="row g-2 mt-4 justify-content-center">
-                    <div class="col-md-2 f">
-                        <a href="mailto:info@evostack.nl" target="_blank" class="p-3 btn btn-outline-light">
-                            <h1><i class="bi-envelope"></i></h1>
-                            <span class="lead">info@evostack.nl</span>
-                        </a>
-                    </div>
-                    <div class="col-md-2 f">
-                        <a href="https://nl.linkedin.com/in/wiebe-beeftink-077460155" target="_blank" class="p-3 btn btn-outline-light">
-                            <h1><i class="bi-linkedin"></i></h1>
-                            <span class="lead">Wiebe Beeftink</span>
-                        </a>
-                    </div>
-                    <div class="col-md-2 f">
-                        <a href="https://github.com/wipeautcrafter" target="_blank" class="p-3 btn btn-outline-light">
-                            <h1><i class="bi-github"></i></h1>
-                            <span class="lead">wipeautcrafter</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</body>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>
+        &copy; EvoStack · KvK 81002505 ·
+        <a href="mailto:info@evostack.nl">info@evostack.nl</a>
+      </small>
+    </footer>
+  </body>
 </html>
