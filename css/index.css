@@ -81,6 +81,15 @@ a:hover {
   flex: none;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* background */
 @property --clear-open {
   syntax: "<number>";
@@ -201,6 +210,55 @@ h1 {
   padding: var(--space-1) var(--space-2);
   border-radius: 999px;
   text-decoration: none;
+}
+
+/* scroll hint (desktop only) */
+.scroll-hint {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 65rem) {
+  .scroll-hint {
+    position: fixed;
+    bottom: var(--space-3);
+    left: 50%;
+    display: block;
+    color: var(--color-muted);
+    font-size: 1.5rem;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity var(--duration) var(--ease);
+  }
+
+  .is-ready:not(.is-scrolled) .scroll-hint {
+    opacity: 1;
+    transition-delay: 1s;
+  }
+}
+
+.scroll-hint-wheel {
+  stroke: var(--color-accent);
+}
+
+@keyframes scroll-hint {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-hint-wheel {
+    animation: scroll-hint 1.8s var(--ease) infinite;
+  }
 }
 
 /* details */

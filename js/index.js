@@ -73,6 +73,12 @@ if (background && !reducedMotion) {
 
 revealOnScroll(document.querySelectorAll(".reveal"));
 
+// Hides the scroll hint once the visitor starts scrolling.
+const updateScrolled = () =>
+  root.classList.toggle("is-scrolled", scrollY > 40);
+addEventListener("scroll", updateScrolled, { passive: true });
+updateScrolled();
+
 // Start the intro together with the DNA, or after the timeout at the latest.
 Promise.race([background?.ready, timeout(READY_TIMEOUT)])
   .catch((error) => console.warn("Background failed to load:", error))
